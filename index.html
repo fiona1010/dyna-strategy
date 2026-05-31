@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dyna.Ai — Strategic Intelligence Brief · Late May 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #0D1929;
+  --card:    #112236;
+  --card-b:  #1A3A5C;
+  --blue:    #006BEE;
+  --blue-l:  #3D8FF0;
+  --teal:    #71EAFB;
+  --yel:     #FFE501;
+  --w100:    #FFFFFF;
+  --w80:     #C8DEFF;
+  --w50:     #5E7EA8;
+  --font:    'Poppins', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--w80);
+  font-family:var(--font);
+  font-size:14px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* PROGRESS BAR */
+#progress{
+  position:fixed;top:0;left:0;height:3px;
+  background:var(--yel);width:0%;
+  z-index:1000;transition:width 0.1s;
+}
+
+/* PARTICLES */
+.particle-field{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  overflow:hidden;
+}
+.particle-field span{
+  position:absolute;border-radius:50%;
+  opacity:0.06;animation:float linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh) rotate(0deg);}
+  100%{transform:translateY(-120px) rotate(360deg);}
+}
+
+/* NAV */
+nav{
+  position:fixed;top:3px;left:0;right:0;z-index:900;
+  background:rgba(13,25,41,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--card-b);
+  padding:0 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:60px;
+}
+.nav-logo{
+  font-weight:800;font-size:17px;
+  color:var(--w100);letter-spacing:-0.02em;
+}
+.nav-logo span{color:var(--blue);}
+.nav-links{
+  display:flex;gap:32px;list-style:none;
+}
+.nav-links a{
+  font-size:12px;font-weight:500;
+  color:var(--w50);text-decoration:none;
+  letter-spacing:0.04em;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--teal);}
+.nav-cta{
+  background:var(--blue);color:var(--w100);
+  font-size:12px;font-weight:600;
+  padding:8px 20px;border-radius:4px;
+  text-decoration:none;letter-spacing:0.04em;
+}
+
+/* SIDE DOTS */
+#dots{
+  position:fixed;right:20px;top:50%;transform:translateY(-50%);
+  z-index:800;display:flex;flex-direction:column;gap:8px;
+}
+.s-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--card-b);cursor:pointer;
+  transition:background 0.3s,transform 0.3s;
+}
+.s-dot.active{background:var(--yel);transform:scale(1.4);}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+.reveal-delay-4{transition-delay:0.4s;}
+.reveal-delay-5{transition-delay:0.5s;}
+
+/* ─── COVER ─── */
+#cover{
+  min-height:100vh;padding:0 80px;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;z-index:1;
+  border-bottom:1px solid var(--card-b);
+}
+.cover-top{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:40px;padding-top:80px;
+}
+.cover-badge{
+  background:var(--blue);color:var(--w100);
+  font-size:11px;font-weight:600;letter-spacing:0.12em;
+  text-transform:uppercase;padding:5px 14px;border-radius:3px;
+}
+.cover-date{
+  font-size:12px;color:var(--w50);letter-spacing:0.08em;
+}
+.cover-eyebrow{
+  font-size:11px;font-weight:600;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--teal);
+  margin-bottom:20px;
+}
+.cover-heading{
+  font-size:clamp(36px,5.5vw,68px);
+  font-weight:800;line-height:1.05;
+  letter-spacing:-0.03em;color:var(--w100);
+  max-width:800px;margin-bottom:24px;
+}
+.cover-heading .acc-y{color:var(--yel);}
+.cover-heading .acc-t{color:var(--teal);}
+.cover-sub{
+  font-size:16px;color:var(--w80);
+  max-width:560px;line-height:1.7;margin-bottom:48px;
+}
+.cover-stats{
+  display:flex;gap:40px;padding:32px 0;
+  border-top:1px solid var(--card-b);
+  margin-bottom:40px;
+}
+.stat-item{display:flex;flex-direction:column;gap:4px;}
+.stat-num{
+  font-size:32px;font-weight:800;
+  color:var(--yel);letter-spacing:-0.02em;
+}
+.stat-label{font-size:11px;color:var(--w50);letter-spacing:0.1em;text-transform:uppercase;}
+
+/* ─── EXEC SUMMARY ─── */
+#exec{
+  min-height:100vh;padding:100px 80px;
+  position:relative;z-index:1;
+}
+.section-eyebrow{
+  font-size:11px;font-weight:600;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--teal);
+  margin-bottom:12px;
+}
+.section-heading{
+  font-size:clamp(26px,3.5vw,40px);
+  font-weight:800;color:var(--w100);
+  letter-spacing:-0.02em;margin-bottom:12px;
+}
+.section-heading .acc-y{color:var(--yel);}
+.section-sub{
+  font-size:14px;color:var(--w50);
+  max-width:580px;line-height:1.7;margin-bottom:48px;
+}
+.thesis-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--card-b);
+  border:1px solid var(--card-b);margin-bottom:56px;
+}
+.thesis-card{
+  background:var(--card);padding:32px 28px;
+  position:relative;overflow:hidden;
+}
+.thesis-card::before{
+  content:'';position:absolute;top:0;left:0;
+  width:100%;height:3px;background:var(--blue);
+}
+.thesis-num{
+  font-size:40px;font-weight:800;
+  color:var(--card-b);line-height:1;margin-bottom:16px;
+}
+.thesis-title{
+  font-size:16px;font-weight:700;
+  color:var(--w100);margin-bottom:10px;line-height:1.3;
+}
+.thesis-body{font-size:13px;color:var(--w80);line-height:1.7;}
+
+.opportunity-box{
+  background:var(--blue);
+  padding:40px 40px;
+  display:grid;grid-template-columns:1fr 2fr;
+  gap:40px;align-items:center;
+}
+.opp-label{
+  font-size:11px;font-weight:600;letter-spacing:0.18em;
+  text-transform:uppercase;color:rgba(255,255,255,0.6);
+  margin-bottom:12px;
+}
+.opp-heading{
+  font-size:clamp(20px,2.5vw,28px);
+  font-weight:800;color:var(--w100);
+  line-height:1.25;letter-spacing:-0.02em;
+}
+.opp-tags{display:flex;flex-wrap:wrap;gap:10px;}
+.opp-tag{
+  background:rgba(255,255,255,0.12);
+  color:var(--w100);padding:8px 16px;
+  font-size:13px;font-weight:600;
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:3px;
+}
+
+/* ─── SIGNALS ─── */
+#signals{
+  padding:100px 80px;
+  position:relative;z-index:1;
+}
+.signal-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:2px;background:var(--card-b);
+  border:1px solid var(--card-b);
+}
+.signal-card{
+  background:var(--card);padding:32px 28px;
+  position:relative;
+}
+.signal-card.wide{grid-column:span 2;}
+.signal-header{
+  display:flex;align-items:flex-start;
+  justify-content:space-between;gap:16px;
+  margin-bottom:16px;
+}
+.signal-num{
+  font-size:10px;font-weight:600;
+  letter-spacing:0.2em;color:var(--w50);
+  text-transform:uppercase;white-space:nowrap;
+  padding-top:3px;
+}
+.signal-title{
+  font-size:17px;font-weight:700;
+  color:var(--w100);line-height:1.25;
+  margin-bottom:10px;
+}
+.signal-source{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;color:var(--teal);
+  text-decoration:none;border-bottom:1px solid transparent;
+  transition:border-color 0.2s;margin-bottom:14px;
+  font-weight:500;
+}
+.signal-source:hover{border-bottom-color:var(--teal);}
+.signal-source svg{width:12px;height:12px;flex-shrink:0;}
+.signal-why{
+  font-size:13px;color:var(--w80);
+  line-height:1.7;margin-bottom:20px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--card-b);
+}
+.signal-why strong{color:var(--yel);font-weight:600;}
+
+/* IMPACT BADGES */
+.impact-row{
+  display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;
+}
+.impact-label{
+  font-size:10px;font-weight:600;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--w50);
+  margin-bottom:8px;width:100%;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:2px;font-size:11px;font-weight:600;
+}
+.badge-ss{background:rgba(113,234,251,0.12);color:var(--teal);border:1px solid rgba(113,234,251,0.3);}
+.badge-s{background:rgba(0,107,238,0.15);color:#7FB9FF;border:1px solid rgba(0,107,238,0.3);}
+.badge-n{background:rgba(94,126,168,0.15);color:var(--w50);border:1px solid rgba(94,126,168,0.3);}
+
+/* ACTION CHIPS */
+.action-block{margin-top:4px;}
+.action-eyebrow{
+  font-size:10px;font-weight:600;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--yel);
+  margin-bottom:8px;
+}
+.action-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{
+  background:rgba(0,107,238,0.15);
+  color:var(--w80);padding:4px 11px;
+  font-size:11px;font-weight:500;
+  border:1px solid var(--card-b);border-radius:2px;
+}
+.chip.avoid{
+  background:transparent;
+  color:#FF8B8B;border-color:rgba(255,139,139,0.3);
+}
+
+/* ─── PRIORITIES ─── */
+#priorities{
+  padding:100px 80px;
+  position:relative;z-index:1;
+}
+.priority-table{
+  width:100%;border-collapse:collapse;margin-top:40px;
+}
+.priority-table thead tr{background:var(--blue);}
+.priority-table thead th{
+  padding:14px 18px;text-align:left;
+  font-size:11px;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--w100);
+}
+.priority-table tbody tr{
+  border-bottom:1px solid var(--card-b);
+  transition:background 0.15s;
+}
+.priority-table tbody tr:hover{background:rgba(0,107,238,0.06);}
+.priority-table td{
+  padding:16px 18px;font-size:13px;
+  color:var(--w80);vertical-align:top;line-height:1.6;
+}
+.priority-table td:first-child{
+  font-weight:700;white-space:nowrap;
+  width:80px;
+}
+.p1{color:var(--yel);}
+.p2{color:var(--teal);}
+.p3{color:var(--w50);}
+.trigger-pill{
+  display:inline-block;font-size:10px;
+  background:var(--card);color:var(--w50);
+  padding:2px 8px;border:1px solid var(--card-b);
+  border-radius:2px;margin:2px 2px 0 0;
+  font-weight:500;
+}
+
+/* ─── KEY QUESTION ─── */
+#question{
+  min-height:70vh;padding:100px 80px;
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;justify-content:center;
+  border-top:1px solid var(--card-b);
+}
+.q-eyebrow{
+  font-size:11px;font-weight:600;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--teal);margin-bottom:20px;
+}
+.q-text{
+  font-size:clamp(22px,3.5vw,42px);
+  font-weight:800;color:var(--w100);
+  letter-spacing:-0.025em;line-height:1.25;
+  max-width:800px;margin-bottom:40px;
+}
+.q-text .acc-y{color:var(--yel);}
+.q-answer{
+  background:var(--card);
+  border-left:4px solid var(--blue);
+  padding:28px 32px;max-width:700px;
+}
+.q-answer p{
+  font-size:15px;color:var(--w80);
+  line-height:1.7;
+}
+.q-answer strong{color:var(--yel);font-weight:700;}
+
+/* ─── HORIZON ─── */
+#horizon{
+  padding:100px 80px;
+  position:relative;z-index:1;
+  border-top:1px solid var(--card-b);
+}
+.horizon-track{
+  display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr;
+  gap:0;align-items:stretch;margin-top:48px;
+}
+.horizon-card{
+  background:var(--card);
+  border:1px solid var(--card-b);
+  padding:32px 28px;
+}
+.horizon-arrow{
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:var(--card-b);
+  background:rgba(17,34,54,0.4);
+  border-top:1px solid var(--card-b);
+  border-bottom:1px solid var(--card-b);
+}
+.hz-num{
+  font-size:10px;font-weight:600;
+  letter-spacing:0.2em;color:var(--w50);
+  text-transform:uppercase;margin-bottom:10px;
+}
+.hz-title{
+  font-size:24px;font-weight:800;
+  color:var(--yel);margin-bottom:6px;
+}
+.hz-full{
+  font-size:12px;font-weight:600;
+  color:var(--teal);letter-spacing:0.06em;
+  margin-bottom:14px;
+}
+.hz-body{font-size:13px;color:var(--w80);line-height:1.7;}
+.hz-body .hl{color:var(--w100);font-weight:600;}
+
+.hz-current::after{
+  content:'NOW';
+  position:absolute;
+  top:-10px;left:24px;
+  font-size:9px;font-weight:700;letter-spacing:0.2em;
+  background:var(--teal);color:var(--bg);
+  padding:2px 8px;border-radius:2px;
+}
+.hz-current{position:relative;}
+.hz-future{position:relative;}
+.hz-future::after{
+  content:'OPPORTUNITY';
+  position:absolute;
+  top:-10px;left:24px;
+  font-size:9px;font-weight:700;letter-spacing:0.2em;
+  background:var(--yel);color:var(--bg);
+  padding:2px 8px;border-radius:2px;
+}
+
+/* ─── FOOTER ─── */
+footer{
+  border-top:1px solid var(--card-b);
+  padding:32px 80px;
+  display:flex;justify-content:space-between;align-items:center;
+  position:relative;z-index:1;
+}
+.footer-brand{
+  font-size:16px;font-weight:800;color:var(--w100);
+  letter-spacing:-0.01em;
+}
+.footer-brand span{color:var(--blue);}
+.footer-meta{font-size:12px;color:var(--w50);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav .nav-links{display:none;}
+  #cover,#exec,#signals,#priorities,#question,#horizon,footer{padding-left:24px;padding-right:24px;}
+  .signal-grid,.thesis-grid{grid-template-columns:1fr;}
+  .signal-card.wide{grid-column:span 1;}
+  .horizon-track{grid-template-columns:1fr;}
+  .horizon-arrow{display:none;}
+  .opportunity-box{grid-template-columns:1fr;}
+  .cover-stats{flex-wrap:wrap;gap:24px;}
+  #dots{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div class="particle-field" id="particles"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Dyna<span>.Ai</span></div>
+  <ul class="nav-links">
+    <li><a href="#exec">Summary</a></li>
+    <li><a href="#signals">Signals</a></li>
+    <li><a href="#priorities">Actions</a></li>
+    <li><a href="#horizon">Horizon</a></li>
+    <li><a href="#question">Key Question</a></li>
+  </ul>
+  <a href="#question" class="nav-cta">For Leadership</a>
+</nav>
+
+<!-- SIDE DOTS -->
+<div id="dots">
+  <div class="s-dot active" data-target="cover" title="Cover"></div>
+  <div class="s-dot" data-target="exec" title="Summary"></div>
+  <div class="s-dot" data-target="signals" title="Signals"></div>
+  <div class="s-dot" data-target="priorities" title="Actions"></div>
+  <div class="s-dot" data-target="horizon" title="Horizon"></div>
+  <div class="s-dot" data-target="question" title="Key Question"></div>
+</div>
+
+<!-- ─── COVER ─── -->
+<section id="cover">
+  <div class="cover-top reveal">
+    <div class="cover-badge">Chief of Staff Brief</div>
+    <div class="cover-date">Confidential · Internal Distribution · Late May 2026</div>
+  </div>
+  <div class="cover-eyebrow reveal reveal-delay-1">Strategic Intelligence Report</div>
+  <h1 class="cover-heading reveal reveal-delay-2">
+    AI Agent Ecosystem<br><span class="acc-y">10 Signals</span> &<br>Dyna <span class="acc-t">Strategic Implications</span>
+  </h1>
+  <p class="cover-sub reveal reveal-delay-3">
+    An analysis of the week's most consequential market movements — model competition, governance frameworks, enterprise adoption, and the emerging agent economy — and what each means for Dyna's positioning.
+  </p>
+  <div class="cover-stats reveal reveal-delay-4">
+    <div class="stat-item">
+      <div class="stat-num">10</div>
+      <div class="stat-label">Signals Analyzed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Core Theses Validated</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">$262B</div>
+      <div class="stat-label">Agent-Influenced Commerce</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2–3×</div>
+      <div class="stat-label">Governance ROI Premium</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXEC SUMMARY ─── -->
+<section id="exec">
+  <div class="section-eyebrow reveal">Executive Summary</div>
+  <h2 class="section-heading reveal reveal-delay-1">Three Dyna Theses Receive <span class="acc-y">Strong Market Confirmation</span></h2>
+  <p class="section-sub reveal reveal-delay-2">This week's signals do not change Dyna's direction — they accelerate its urgency. The window for differentiation is narrowing.</p>
+
+  <div class="thesis-grid">
+    <div class="thesis-card reveal">
+      <div class="thesis-num">01</div>
+      <div class="thesis-title">AI Workforce > AI Assistant</div>
+      <div class="thesis-body">The market is moving decisively from productivity tools toward autonomous execution. Goldman Sachs deploying agents in regulated back-office operations is the clearest proof yet that the trust boundary has shifted.</div>
+    </div>
+    <div class="thesis-card reveal reveal-delay-1">
+      <div class="thesis-num">02</div>
+      <div class="thesis-title">Customers Buy Outcomes</div>
+      <div class="thesis-body">JPMorgan's move to track AI usage by job function and McKinsey's 2–3× ROI data both signal that measurability and accountability are becoming central purchasing criteria — not capabilities.</div>
+    </div>
+    <div class="thesis-card reveal reveal-delay-2">
+      <div class="thesis-num">03</div>
+      <div class="thesis-title">Dyna Should Sell Transformation</div>
+      <div class="thesis-body">Governance, operating model redesign, and workforce orchestration are becoming more valuable than individual agents. The layer above the agent is where the real margin lives.</div>
+    </div>
+  </div>
+
+  <div class="opportunity-box reveal">
+    <div>
+      <div class="opp-label">Biggest New Opportunity</div>
+      <div class="opp-heading">AI Workforce<br>Management System</div>
+    </div>
+    <div>
+      <div class="opp-label" style="color:rgba(255,255,255,0.7)">This is the layer that both OpenAI and Salesforce are not yet fully owning. Not an Agent, not a Copilot, not a Workflow Builder — but:</div>
+      <div class="opp-tags">
+        <div class="opp-tag">Workforce Analytics</div>
+        <div class="opp-tag">Governance Layer</div>
+        <div class="opp-tag">KPI Tracking</div>
+        <div class="opp-tag">Human–Agent Management</div>
+        <div class="opp-tag">Outcome Accountability</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SIGNALS ─── -->
+<section id="signals">
+  <div class="section-eyebrow reveal">Signal Analysis</div>
+  <h2 class="section-heading reveal reveal-delay-1">10 Market Signals & <span class="acc-y">Dyna Impact</span></h2>
+  <p class="section-sub reveal reveal-delay-2">Each signal assessed for strategic impact on Dyna's core assumptions, with recommended actions and source attribution.</p>
+
+  <div class="signal-grid">
+
+    <!-- S1 -->
+    <div class="signal-card reveal">
+      <div class="signal-header">
+        <div class="signal-title">Anthropic Releases Claude Opus 4.8</div>
+        <div class="signal-num">S-01 · Models</div>
+      </div>
+      <a class="signal-source" href="https://www.anthropic.com/news" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        anthropic.com/news
+      </a>
+      <div class="signal-why">The model frontier leadership gap is now measured in <strong>months, not years</strong>. Any product advantage built primarily on model capability is losing its sustainability window.</div>
+      <div class="impact-label">Impact on Assumptions</div>
+      <div class="impact-row">
+        <span class="badge badge-s">AI Workforce &gt; Assistant ↑</span>
+        <span class="badge badge-s">Customers Buy Outcomes ↑</span>
+        <span class="badge badge-s">Dyna = Transformation ↑</span>
+      </div>
+      <div class="action-block">
+        <div class="action-eyebrow">→ Actions</div>
+        <div class="action-chips">
+          <span class="chip">Model-agnostic architecture</span>
+          <span class="chip">Evaluation layer</span>
+          <span class="chip">Workflow layer</span>
+          <span class="chip">Governance layer</span>
+          <span class="chip avoid">✕ No model performance messaging</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="signal-card reveal reveal-delay-1">
+      <div class="signal-header">
+        <div class="signal-title">OpenAI Launches Enterprise Governance Frameworks</div>
+        <div class="signal-num">S-02 · Governance</div>
+      </div>
+      <a class="signal-source" href="https://openai.com/enterprise" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        openai.com/enterprise
+      </a>
+      <div class="signal-why">The industry is shifting from "Can agents work?" to "<strong>Can agents be governed?</strong>" Governance is becoming a deployment prerequisite — not a compliance afterthought.</div>
+      <div class="impact-label">Impact on Assumptions</div>
+      <div class="impact-row">
+        <span class="badge badge-ss">AI Workforce &gt; Assistant ↑↑</span>
+        <span class="badge badge-s">Customers Buy Outcomes ↑</span>
+        <span class="badge badge-ss">Dyna = Transformation ↑↑</span>
+      </div>
+      <div class="action-block">
+        <div class="action-eyebrow">→ Add to Every Proposal</div>
+        <div class="action-chips">
+          <span class="chip">Approval workflows</span>
+          <span class="chip">Action logs</span>
+          <span class="chip">Audit trails</span>
+          <span class="chip">Human override</span>
+          <span class="chip">Role permissions</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- S3 -->
+    <div class="signal-card reveal">
+      <div class="signal-header">
+        <div class="signal-title">Google Pay Universal Commerce Protocol for Agents</div>
+        <div class="signal-num">S-03 · Commerce</div>
+      </div>
+      <a class="signal-source" href="https://developers.google.com/pay" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        developers.google.com/pay
+      </a>
+      <div class="signal-why">The <strong>most underappreciated signal</strong> of the week. Agents are moving from information retrieval to <strong>transaction execution</strong>. The internet is becoming machine-to-machine. Banking products that aren't API-accessible will be invisible.</div>
+      <div class="impact-label">Impact on Assumptions</div>
+      <div class="impact-row">
+        <span class="badge badge-ss">AI Workforce &gt; Assistant ↑↑</span>
+        <span class="badge badge-ss">Customers Buy Outcomes ↑↑</span>
+        <span class="badge badge-s">Banking AI Workforce ↑</span>
+      </div>
+      <div class="action-block">
+        <div class="action-eyebrow">→ Explore Immediately</div>
+        <div class="action-chips">
+          <span class="chip">Agent-readable product design</span>
+          <span class="chip">Machine-discoverable APIs</span>
+          <span class="chip">Agent-facing Banking concept</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- S4 -->
+    <div class="signal-card reveal reveal-delay-1">
+      <div class="signal-header">
+        <div class="signal-title">JPMorgan Begins Tracking Employee AI Usage by Job Function</div>
+        <div class="signal-num">S-04 · Enterprise</div>
+      </div>
+      <a class="signal-source" href="https://www.bloomberg.com/news/articles/2026-05/jpmorgan-ai-workforce" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        bloomberg.com
+      </a>
+      <div class="signal-why">The first step toward workforce instrumentation at scale. Executives want <strong>measurable AI productivity</strong> — not anecdotes, not adoption metrics, not chatbot usage. The era of vibe-based AI ROI is ending.</div>
+      <div class="impact-label">Impact on Assumptions</div>
+      <div class="impact-row">
+        <span class="badge badge-ss">Customers Buy Outcomes ↑↑</span>
+        <span class="badge badge-ss">Outcome Ownership ↑↑</span>
+        <span class="badge badge-s">Dyna = Transformation ↑</span>
+      </div>
+      <div class="action-block">
+        <div class="action-eyebrow">→ Highest Priority: Workforce Analytics</div>
+        <div class="action-chips">
+          <span class="chip">Human–Agent Ratio</span>
+          <span class="chip">Task completion rate</span>
+          <span class="chip">Automation rate</span>
+          <span class="chip">Productivity gains dashboard</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- S5 -->
+    <div class="signal-card reveal">
+      <div class="signal-header">
+        <div class="signal-title">Goldman Sachs Tests Autonomous Back-Office Operations with Claude</div>
+        <div class="signal-num">S-05 · Banking</div>
+      </div>
+      <a class="signal-source" href="https://www.wsj.com/articles/goldman-sachs-ai-back-office" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        wsj.com
+      </a>
+      <div class="signal-why">Major thesis validation. Agents are no longer limited to customer-facing use cases — they are now entering <strong>regulated internal operations</strong> including accounting and compliance. The trust boundary has moved.</div>
+      <div class="impact-label">Impact on Assumptions</div>
+      <div class="impact-row">
+        <span class="badge badge-ss">Banking AI Workforce ↑↑</span>
+        <span class="badge badge-s">Outcome Ownership ↑</span>
+        <span class="badge badge-s">Dyna = Transformation ↑</span>
+      </div>
+      <div class="action-block">
+        <div class="action-eyebrow">→ Double Down</div>
+        <div class="action-chips">
+          <span class="chip">Tier 1: Collections</span>
+          <span class="chip">Tier 1: Customer Service</span>
+          <span class="chip">Tier 2: Credit Memo</span>
+          <span class="chip">Tier 2: Compliance Review</span>
+          <span class="chip">Tier 2: Finance Ops</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- S6 -->
+    <div class="signal-card reveal reveal-delay-1">
+      <div class="signal-header">
+        <div class="signal-title">Salesforce Agentforce Reaches 18,500 Customers</div>
+        <div class="signal-num">S-06 · Competition</div>
+      </div>
+      <a class="signal-source" href="https://investor.salesforce.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        investor.salesforce.com
+      </a>
+      <div class="signal-why">The agent market is <strong>real</strong> — not hype, not experimentation, not pilots. But the platform market is also becoming <strong>crowded</strong>. The commodity layer is forming fast. Dyna must own a vertical, not a platform.</div>
+      <div class="impact-label">Impact on Assumptions</div>
+      <div class="impact-row">
+        <span class="badge badge-ss">AI Workforce &gt; Assistant ↑↑</span>
+        <span class="badge badge-s">Customers Buy Outcomes ↑</span>
+        <span class="badge badge-n">Dyna = Transformation →</span>
+      </div>
+      <div class="action-block">
+        <div class="action-eyebrow">→ Positioning</div>
+        <div class="action-chips">
+          <span class="chip">Own financial workflows</span>
+          <span class="chip">Own financial outcomes</span>
+          <span class="chip avoid">✕ Not another Agent Builder</span>
+          <span class="chip avoid">✕ Not another Copilot</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- S7 -->
+    <div class="signal-card reveal">
+      <div class="signal-header">
+        <div class="signal-title">AI Agents Influenced $262B in Commerce Last Holiday Season</div>
+        <div class="signal-num">S-07 · Market</div>
+      </div>
+      <a class="signal-source" href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/ai-commerce" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        mckinsey.com
+      </a>
+      <div class="signal-why">~20% of all retail sales were agent-influenced. The competitive landscape is changing: historically, <strong>humans chose products</strong>. In the near future, <strong>agents will choose products</strong> on behalf of humans.</div>
+      <div class="impact-label">Impact on Assumptions</div>
+      <div class="impact-row">
+        <span class="badge badge-s">Outcome Ownership ↑</span>
+        <span class="badge badge-s">Banking AI Workforce ↑</span>
+      </div>
+      <div class="action-block">
+        <div class="action-eyebrow">→ Explore New Category</div>
+        <div class="action-chips">
+          <span class="chip">Agent Discoverability</span>
+          <span class="chip">APO: Agent Product Optimization</span>
+          <span class="chip">Financial product agent-readiness</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- S8 -->
+    <div class="signal-card reveal reveal-delay-1">
+      <div class="signal-header">
+        <div class="signal-title">The Discoverability Gap: Banks Invisible to Agents Without Machine-Readable APIs</div>
+        <div class="signal-num">S-08 · Strategic</div>
+      </div>
+      <a class="signal-source" href="https://schema.org/docs/financialproduct.html" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        schema.org / AEO
+      </a>
+      <div class="signal-why">The <strong>most strategically important signal</strong>. The decade ahead may be defined by: SEO → GEO → AEO. Banks without structured metadata and agent-accessible APIs will be <strong>invisible</strong> in the AI economy.</div>
+      <div class="impact-label">Impact on Assumptions</div>
+      <div class="impact-row">
+        <span class="badge badge-ss">Dyna = Transformation ↑↑</span>
+        <span class="badge badge-s">Banking AI Workforce ↑</span>
+      </div>
+      <div class="action-block">
+        <div class="action-eyebrow">→ Potential New Business Line</div>
+        <div class="action-chips">
+          <span class="chip">AI Readiness Assessment</span>
+          <span class="chip">API audit</span>
+          <span class="chip">Product catalog metadata review</span>
+          <span class="chip">Knowledge asset accessibility</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- S9 -->
+    <div class="signal-card reveal">
+      <div class="signal-header">
+        <div class="signal-title">McKinsey: Structured AI Governance Delivers 2–3× Financial Return</div>
+        <div class="signal-num">S-09 · ROI</div>
+      </div>
+      <a class="signal-source" href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        mckinsey.com/state-of-ai
+      </a>
+      <div class="signal-why">Governance is no longer a compliance tax — it is a <strong>performance multiplier</strong>. Organizations deploying AI with accountability frameworks generate 2–3× the financial return vs. ungoverned experiments.</div>
+      <div class="impact-label">Impact on Assumptions</div>
+      <div class="impact-row">
+        <span class="badge badge-ss">Dyna = Transformation ↑↑</span>
+        <span class="badge badge-s">Outcome Ownership ↑</span>
+      </div>
+      <div class="action-block">
+        <div class="action-eyebrow">→ Package Governance As</div>
+        <div class="action-chips">
+          <span class="chip">Revenue enabler (not compliance cost)</span>
+          <span class="chip">Governance maturity assessment</span>
+          <span class="chip">Agent operating model framework</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- S10 -->
+    <div class="signal-card reveal reveal-delay-1">
+      <div class="signal-header">
+        <div class="signal-title">"Vibe Coding" Risks: Technical Debt Surge Forecast by End of 2026</div>
+        <div class="signal-num">S-10 · Risk</div>
+      </div>
+      <a class="signal-source" href="https://www.gartner.com/en/articles/ai-technical-debt" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        gartner.com
+      </a>
+      <div class="signal-why">The market is bifurcating: <strong>some companies build demos, others build systems</strong>. Natural language tooling without technical oversight is generating invisible fragility. The wave of enterprise cleanup will reward disciplined builders.</div>
+      <div class="impact-label">Impact on Assumptions</div>
+      <div class="impact-row">
+        <span class="badge badge-ss">Dyna = Transformation ↑↑</span>
+        <span class="badge badge-s">Outcome Ownership ↑</span>
+      </div>
+      <div class="action-block">
+        <div class="action-eyebrow">→ Messaging Positioning</div>
+        <div class="action-chips">
+          <span class="chip">Enterprise-grade AI Workforce</span>
+          <span class="chip">Reliability</span>
+          <span class="chip">Auditability</span>
+          <span class="chip">Production-ready</span>
+          <span class="chip avoid">✕ Not "Prototype AI"</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── PRIORITIES ─── -->
+<section id="priorities">
+  <div class="section-eyebrow reveal">Action Matrix</div>
+  <h2 class="section-heading reveal reveal-delay-1">Priority <span class="acc-y">Actions</span> for Leadership</h2>
+  <p class="section-sub reveal reveal-delay-2">Sequenced by signal strength and strategic leverage. P1 items require decision or resourcing this sprint.</p>
+
+  <table class="priority-table reveal">
+    <thead>
+      <tr>
+        <th>Priority</th>
+        <th>Action</th>
+        <th>Strategic Rationale</th>
+        <th>Triggered By</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="p1">P1</td>
+        <td>Build Workforce Analytics dashboard — Human–Agent Ratio, task completion rate, automation rate, productivity gains</td>
+        <td>Future buyers will ask "show me the impact dashboard" — not "show me the agent"</td>
+        <td><span class="trigger-pill">JPMorgan Tracking</span><span class="trigger-pill">McKinsey ROI</span></td>
+      </tr>
+      <tr>
+        <td class="p1">P1</td>
+        <td>Add governance layer to every proposal — approval workflows, audit trails, human override, role permissions</td>
+        <td>Governance is now a deployment prerequisite; 2–3× ROI premium is empirically established</td>
+        <td><span class="trigger-pill">OpenAI Frameworks</span><span class="trigger-pill">McKinsey ROI</span></td>
+      </tr>
+      <tr>
+        <td class="p1">P1</td>
+        <td>Establish "AI Workforce Management System" as the primary product category — above Agent Builder or Copilot</td>
+        <td>OpenAI and Salesforce have not yet fully occupied this layer; this is the differentiation window</td>
+        <td><span class="trigger-pill">Agentforce 18,500</span><span class="trigger-pill">All signals</span></td>
+      </tr>
+      <tr>
+        <td class="p2">P2</td>
+        <td>Develop AI Readiness Assessment service — evaluate banks' agent discoverability (APIs, metadata, product catalogs)</td>
+        <td>$262B agent-influenced commerce; banks without machine-readable products will be invisible in the AEO era</td>
+        <td><span class="trigger-pill">Google Pay Protocol</span><span class="trigger-pill">Discoverability Gap</span></td>
+      </tr>
+      <tr>
+        <td class="p2">P2</td>
+        <td>Accelerate banking back-office vertical — Credit Memo, Compliance Review, Finance Operations</td>
+        <td>Goldman Sachs validates that the trust boundary has moved into regulated internal operations</td>
+        <td><span class="trigger-pill">Goldman Sachs</span></td>
+      </tr>
+      <tr>
+        <td class="p2">P2</td>
+        <td>Transition to model-agnostic architecture; build cross-model evaluation and switching capability</td>
+        <td>Model advantage windows are compressing to months; single-model dependency is a long-term risk</td>
+        <td><span class="trigger-pill">Claude Opus 4.8</span></td>
+      </tr>
+      <tr>
+        <td class="p3">P3</td>
+        <td>Explore Agent Product Optimization (APO) proof-of-concept for financial institutions</td>
+        <td>Potential new business line — equivalent of SEO but for AI agent discoverability of financial products</td>
+        <td><span class="trigger-pill">$262B Commerce</span><span class="trigger-pill">Discoverability Gap</span></td>
+      </tr>
+      <tr>
+        <td class="p3">P3</td>
+        <td>Reframe governance pricing as "revenue multiplier" — not compliance cost — across all proposals and materials</td>
+        <td>Reprices the governance layer to reflect McKinsey's 2–3× ROI premium data</td>
+        <td><span class="trigger-pill">McKinsey ROI</span><span class="trigger-pill">OpenAI Frameworks</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ─── HORIZON ─── -->
+<section id="horizon">
+  <div class="section-eyebrow reveal">Strategic Horizon</div>
+  <h2 class="section-heading reveal reveal-delay-1">The Evolution: SEO → GEO → <span class="acc-y">AEO</span></h2>
+  <p class="section-sub reveal reveal-delay-2">The next decade's competitive battleground will be agent discoverability. Banks that don't prepare today will be structurally invisible tomorrow.</p>
+
+  <div class="horizon-track reveal">
+    <div class="horizon-card">
+      <div class="hz-num">Era 01 · Past</div>
+      <div class="hz-title">SEO</div>
+      <div class="hz-full">Search Engine Optimization</div>
+      <div class="hz-body">Enterprises optimized content for <span class="hl">search engines to find them</span>. Banks fully understand this layer and have invested accordingly. The battle here is effectively over.</div>
+    </div>
+    <div class="horizon-arrow">→</div>
+    <div class="horizon-card hz-current">
+      <div class="hz-num">Era 02 · Now</div>
+      <div class="hz-title">GEO</div>
+      <div class="hz-full">Generative Engine Optimization</div>
+      <div class="hz-body">Enterprises optimize content for <span class="hl">AI generative engines to cite them</span>. Current transition period — most financial institutions are not yet systematically addressing this.</div>
+    </div>
+    <div class="horizon-arrow">→</div>
+    <div class="horizon-card hz-future">
+      <div class="hz-num">Era 03 · Opportunity</div>
+      <div class="hz-title">AEO</div>
+      <div class="hz-full">Agent Engine Optimization</div>
+      <div class="hz-body">Enterprises optimize products, APIs and data structures so that <span class="hl">AI agents can discover and transact with them directly</span>. This is Dyna's largest new opportunity — and the moment to move is now.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── KEY QUESTION ─── -->
+<section id="question">
+  <div class="q-eyebrow reveal">For Leadership</div>
+  <div class="q-text reveal reveal-delay-1">
+    If agents become commodities within <span class="acc-y">24 months</span>, what part of the AI Workforce stack will customers still pay Dyna for?
+  </div>
+  <div class="q-answer reveal reveal-delay-2">
+    <p>This week's signals increasingly point toward a single answer: <strong>Governance + Workforce Management + Outcome Accountability.</strong></p>
+    <p style="margin-top:12px;">These are not features. They are the durable layer — the part of the stack that becomes more valuable as the agent commodity layer forms beneath it. The question is not whether Dyna builds this layer. The question is whether Dyna builds it fast enough to own it before someone else does.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Dyna<span>.Ai</span></div>
+  <div class="footer-meta">© 2026 Dyna.Ai. All Rights Reserved. · Confidential — Internal Distribution Only</div>
+</footer>
+
+<script>
+// PROGRESS BAR
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+  document.getElementById('progress').style.width=pct+'%';
+});
+
+// PARTICLES
+const pf=document.getElementById('particles');
+for(let i=0;i<16;i++){
+  const s=document.createElement('span');
+  const sz=Math.random()*120+40;
+  s.style.cssText=`
+    width:${sz}px;height:${sz}px;
+    left:${Math.random()*100}%;
+    bottom:-${sz}px;
+    background:${['#006BEE','#71EAFB','#FFE501'][Math.floor(Math.random()*3)]};
+    animation-duration:${Math.random()*20+15}s;
+    animation-delay:${Math.random()*15}s;
+  `;
+  pf.appendChild(s);
+}
+
+// REVEAL ON SCROLL
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting)e.target.classList.add('visible');
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// DOTS NAV
+const sections=['cover','exec','signals','priorities','horizon','question'];
+const dots=document.querySelectorAll('.s-dot');
+dots.forEach((d,i)=>{
+  d.addEventListener('click',()=>{
+    document.getElementById(sections[i]).scrollIntoView({behavior:'smooth'});
+  });
+});
+const dotObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const idx=sections.indexOf(e.target.id);
+      dots.forEach((d,i)=>d.classList.toggle('active',i===idx));
+    }
+  });
+},{threshold:0.4});
+sections.forEach(id=>{const el=document.getElementById(id);if(el)dotObserver.observe(el);});
+</script>
+</body>
+</html>
